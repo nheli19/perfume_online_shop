@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Магазин за парфюми</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <h1>Добре дошли в нашия магазин за парфюми</h1>
+    <p>Тук ще намерите най-добрите парфюми от световноизвестни марки.</p>
+    <h2>Нашите продукти</h2>
+
+    <div class="catalog-container">
+
+        <% products.forEach(function(product) { %>
+
+            <a href="/product/<%= product.slug %>" class="card">
+                <img src="/<%= product.image %>" alt="<%= product.title %>">
+                <h3><%= product.title %></h3>
+                <p><%= product.short_desc %></p>
+                <p><strong><%= product.price %> €</strong></p>
+            </a>
+
+        <% }) %>
+
+    </div>
+
+</body>
+</html>

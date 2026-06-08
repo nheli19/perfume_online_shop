@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Редакция на парфюм</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Редакция на: <%= product.title %></h1>
+            <a href="/admin">← Отказ и връщане</a>
+        </div>
+
+        <form method="POST" action="/admin/edit-product/<%= product.slug %>" class="admin-form">
+            
+            <label>Пълно име на парфюма (например: Dior Sauvage):</label>
+            <input type="text" name="title" value="<%= product.title %>" required>
+
+            <label>Кратко уникално име / Slug:</label>
+            <input type="text" name="slug" value="<%= product.slug %>" required>
+
+            <label>Цена:</label>
+            <input type="number" name="price" value="<%= product.price %>" required>
+
+            <label>Кратко описание:</label>
+            <textarea name="short_desc" rows="2" required><%= product.short_desc %></textarea>
+
+            <label>Подробно описание:</label>
+            <textarea name="long_desc" rows="4" required><%= product.long_desc %></textarea>
+
+            <label>Име на снимката:</label>
+            <input type="text" name="image" value="<%= product.image %>" required>
+
+            <button type="submit" class="btn-submit">Запази промените</button>
+        </form>
+    </div>
+
+</body>
+</html>

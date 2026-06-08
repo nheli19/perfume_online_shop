@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Административен панел</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Админ меню</h1>
+            <a href="/">← Обратно в магазина</a>
+        </div>
+
+        <h2>Списък с получени поръчки</h2>
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Парфюм</th>
+                <th>Име на клиент</th>
+                <th>Имейл</th>
+                <th>Адрес</th>
+            </tr>
+            <% orders.forEach(function(order) { %>
+                <tr>
+                    <td>#<%= order.id %></td>
+                    <td><strong><%= order.product_slug %></strong></td>
+                    <td><%= order.customer_name %></td>
+                    <td><%= order.customer_email %></td>
+                    <td><%= order.customer_address %></td>
+                </tr>
+            <% }) %>
+        </table>
+
+        <h2>Управление на продуктите</h2>
+        
+        <a href="/admin/add-product" class="btn-add">+ Добави нов парфюм</a> 
+
+        
+        <table class="admin-table">
+            <tr>
+                <th>Име (Slug)</th>
+                <th>Цена</th>
+                <th>Брой продажби</th>
+                <th>Действия</th>
+            </tr>
+            <% products.forEach(function(product) { %>
+                <tr>
+                    <td><%= product.title %> <em>(<%= product.slug %>)</em></td>
+                    <td><%= product.price %> €</td>
+                    
+                    <td class="sales-count">
+                        <%= product.sales_count %>
+                    </td>
+                    
+                    <td>
+                        <a href="/admin/edit-product/<%= product.slug %>" class="btn-edit">Редакция</a>
+                        <form method="POST" action="/admin/delete-product/<%= product.slug %>" class="delete-form" onsubmit="return confirm('Сигурни ли сте, че искате да изтриете този парфюм завинаги?');">
+                            <button type="submit" class="btn-delete">Изтрий</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+
+</body>
+</html>

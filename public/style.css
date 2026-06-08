@@ -1,0 +1,275 @@
+/* основен шрифт и фон на страницата */
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px;
+}
+
+/* контейнер, който държи всички продукти един до друг */
+.catalog-container {
+    display: flex;
+    flex-wrap: wrap;    /* ако няма място минават на долния ред */
+    gap: 20px; 
+    justify-content: center;
+}
+
+/* стил за всяка картичка на продукта */
+.card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;     /* заоблени ъгли */
+    width: 250px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s; /* прави анимацията при минаване с мишката плавна */
+
+    display: block; /* кара линка да се държи като кутия */
+    text-decoration: none; /* премахва синята подчертана линия */
+    color: inherit;
+}
+
+/* ефект при минаване с мишката */
+.card:hover {
+    background-color: #ffeff4;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* увеличава сянката при минаване с мишката */
+    transform: translateY(-5px);
+}
+
+/* настройки за снимката, за да не излиза от картичката */
+.card img {
+    max-width: 100%;
+    border-radius: 5px;
+    height: 200px; /* фиксираме височината на всички снимки */
+    object-fit: contain; /* побира цялата снимка без да я реже или разтяга */
+}
+
+/* стилове за формите */
+
+/* оформяне на самите форми като бели картички */
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    max-width: 400px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+/* оформяне на полетата за писане */
+input[type="text"], input[type="email"], input[type="number"], textarea, select {
+    width: 100%; /* заемат цялата широчина на формата */
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit; /* ползват същия шрифт като сайта */
+    box-sizing: border-box; /* предотвратява излизането им извън рамката */
+}
+
+/* когато натиснем да пишем в полето, рамката му става черна */
+input[type="text"]:focus, input[type="email"]:focus, input[type="number"]:focus, textarea:focus {
+    border-color: #333;
+    outline: none; /* премахва синята рамка при фокус */
+}
+
+/* оформяне на бутоните "Изпрати" */
+button {
+    background-color: #333;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer; /* мишката става на ръчичка */
+    font-size: 16px;
+    margin-top: 15px; /* отдръпва бутона надолу от полетата над него */
+    transition: 0.3s;
+}
+
+/* ефект при минаване с мишката върху бутона */
+button:hover {
+    background-color: #666;
+}
+
+/* оформяне на линка "Назад към всички парфюми" */
+a {
+    color: #555;
+    text-decoration: none; /* премахва синята подчертана линия */
+    font-weight: bold;
+}
+
+a:hover {
+    color: #000;
+}
+
+/* оформяне на кутията с потребителско ревю */
+.reviewBox {
+    background-color: #fff;
+    border-left: 4px solid #333; /* тъмна линия отляво за акцент */
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 0 5px 5px 0;
+    transition: box-shadow 0.3s ease; /* плавна промяна за сянката */
+}
+
+/* добавяме hover ефект */
+.reviewBox:hover {
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* стилове за страницата "благодарим ви"/"грешка" */
+.thanks-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh; /* центрира по вертикала на 70% от височината на екрана */
+}
+
+.thanks-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+}
+
+.success-icon {
+    font-size: 60px;
+    color: #2ecc71;
+    margin-bottom: 20px;
+}
+
+.error-icon {
+    font-size: 60px;
+    color: #e74c3c;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* стилове за админ панела */
+.admin-container {
+    max-width: 1000px;
+    margin: 0 auto; /* центрира контейнера */
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse; /* премахва двойните линии между клетките */
+    margin-bottom: 40px;
+}
+
+/* стилове за заглавията и клетките в таблицата */
+.admin-table th, .admin-table td { 
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+/* пренаписва стила за заглавията на таблицата в тъмно и бяло */
+.admin-table th {
+    background-color: #333;
+    color: white;
+}
+
+/* добавяме hover ефект за редовете в таблицата */
+.admin-table tr:hover {
+    background-color: #f4f4f9;
+}
+
+.admin-header {
+    display: flex; /* прави контейнера флекс, за да можем да подредим елементите в него */
+    justify-content: space-between; /* разпределя елементите в началото и края на реда */
+    align-items: center;
+    border-bottom: 2px solid #eee; /* добавя линия под заглавието за разделяне */
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+
+/* бутони и форми в админ панела */
+.btn-add {
+    display: inline-block; /* кара линка да се държи като бутон */
+    background-color: #2ecc71;
+    color: white;
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-add:hover { 
+    background-color: #27ae60; 
+    color: white; 
+}
+
+.btn-edit { 
+    display: inline-block; /* кара линка да се държи като бутон */
+    background-color: #f39c12; 
+    color: white; 
+    text-decoration: none; 
+    padding: 4px 10px; /* малко отстояние вътре, за да прилича на бутон */
+    border-radius: 5px;
+    margin-top: 0; /* премахваме отстоянието над бутона, за да е на нивото на текста */
+}
+
+.btn-edit:hover { 
+    background-color: #d68910; 
+    color: white;
+}
+
+.btn-delete { 
+    background-color: #e74c3c; 
+    margin-top: 0; 
+    padding: 4px 10px;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-delete:hover { 
+    background-color: #c0392b; 
+}
+
+.admin-form {
+    max-width: 100%;
+    box-shadow: none;
+    padding: 0;
+    border: none;
+}
+
+.btn-submit {
+    background-color: #2ecc71;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-submit:hover { 
+    background-color: #27ae60; 
+    color: white;
+}
+
+/* клас за малки форми, съдържащи само един бутон (напр. за изтриване) */
+.delete-form {
+    display: inline; /* кара формата да се държи като текст, за да може бутонът да е на нивото на текста */
+    background: transparent; /* премахва фона на формата */
+    padding: 0;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+}
+
+.sales-count {
+    color: green;
+    font-weight: bold;
+    font-size: 1.2em; /* прави цифрата на продажбите по-голяма и по-видима */
+}

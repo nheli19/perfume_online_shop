@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.title %> - детайли</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <a href="/">← Назад към всички парфюми</a>
+
+    <h1><%= product.title %></h1>
+    <img src="/<%= product.image %>" alt="<%= product.title %>" width="300">
+    <p><strong>Кратко описание:</strong> <%= product.short_desc %></p>
+    <p><strong>Подробно описание:</strong> <%= product.long_desc %></p>
+    <p><strong>Цена:</strong> <%= product.price %> €</p>
+
+    <hr>
+
+
+    <h2>Купи този парфюм</h2>
+    <form method="POST" action="/buy">
+
+        <input type="hidden" name="productSlug" value="<%= product.slug %>">
+
+        <label>Име и фамилия:</label> <br>
+        <input type="text" id="customerName" name="customerName" required> <br><br>
+
+        <label>Адрес за доставка:</label> <br>
+        <input type="text" id="customerAddress" name="customerAddress" required> <br><br>
+
+        <label>Email адрес:</label> <br>
+        <input type="email" id="customerEmail" name="customerEmail" required> <br><br>
+
+        <button type="submit">Поръчай</button>
+    </form>
+    
+    <hr>
+
+
+    <h2>Отзиви от клиенти</h2>
+    
+    <div id="reviewsContainer">
+        <% if (reviews.length === 0) { %>
+        <p>Все още няма ревюта за този парфюм. Бъдете първият!</p>
+        <% } else { %>
+        
+            <% reviews.forEach(function(review) { %>
+                <div class="reviewBox">
+                    
+                    <p class="stars">Оценка: <%= '★'.repeat(review.rating) %><%= '☆'.repeat(5 - review.rating) %></p>
+                    
+                    <p class="reviewer-email"><em>От: <%= review.customer_email %></em></p>
+
+                    <p><strong>Отзив:</strong> <%= review.review_text %></p>
+                </div>
+            <% }) %>
+        
+        <% } %>
+
+    </div>
+
+    
+    <h3>Остави своето ревю</h3>
+    <form method="POST" action="/add-review">
+
+        <input type="hidden" name="productSlug" value="<%= product.slug %>">
+
+        <label>Вашият имейл адрес:</label> <br>
+        <input type="email" id="reviewEmail" name="customerEmail" required> <br><br>
+
+        <label>Вашата оценка:</label> <br>
+        <select name="reviewRating" id="reviewRating">
+            <option value="5">★★★★★ (5 от 5)</option>
+            <option value="4">★★★★☆ (4 от 5)</option>
+            <option value="3">★★★☆☆ (3 от 5)</option>
+            <option value="2">★★☆☆☆ (2 от 5)</option>
+            <option value="1">★☆☆☆☆ (1 от 5)</option>
+        </select>
+        <br><br>
+
+        <label>Вашият отзив:</label> <br>
+        <textarea name="reviewText" id="reviewText" rows="4" cols="40"></textarea> <br><br>
+
+        <button type="submit">Изпрати ревю</button>
+    </form>
+
+</body>
+</html>
